@@ -1,0 +1,28 @@
+# Build outputs
+build/
+bin/
+out/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.exe
+*.dll
+
+# Visual Studio & IDEs
+.vs/
+.vscode/
+*.vcxproj*
+*.sln
+CMakeSettings.json
+*.user
+
+# Diagnostics & runtime logs
+logs/
+*.log
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
