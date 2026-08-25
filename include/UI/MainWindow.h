@@ -7,6 +7,7 @@
 #include "Profiles/ProfileManager.h"
 #include "UI/TrayIcon.h"
 #include "UI/VUMeterControl.h"
+#include "UI/CustomControls.h"
 #include <windows.h>
 #include <commctrl.h>
 #include <vector>
@@ -17,6 +18,10 @@ namespace WinMidiSetup::UI {
 
 struct DeviceCardUI {
     Devices::AudioDeviceInfo info;
+    bool isEnabled = true;
+    bool isMuted = false;
+    bool isHovered = false;
+
     HWND hCheckEnable = nullptr;
     HWND hSliderVol = nullptr;
     HWND hLblVol = nullptr;
@@ -24,8 +29,10 @@ struct DeviceCardUI {
     HWND hSliderDelay = nullptr;
     HWND hLblDelay = nullptr;
     HWND hLblStatus = nullptr;
+
     VUMeterControl vuMeter;
     RECT cardRect{};
+    RECT toggleRect{};
     RECT meterRect{};
 };
 
@@ -43,6 +50,7 @@ private:
     static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
     LRESULT HandleMessage(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
+    void InitializeFonts();
     void InitializeControls();
     void RefreshDeviceList();
     void UpdateLayout();
@@ -61,17 +69,30 @@ private:
 
     HINSTANCE m_hInstance = nullptr;
     HWND m_hWnd = nullptr;
-    HFONT m_hFontTitle = nullptr;
-    HFONT m_hFontHeader = nullptr;
+
+    // Modern Fluent Fonts
+    HFONT m_hFontAppTitle = nullptr;
+    HFONT m_hFontSection = nullptr;
+    HFONT m_hFontDeviceTitle = nullptr;
     HFONT m_hFontRegular = nullptr;
     HFONT m_hFontSmall = nullptr;
+    HFONT m_hFontBadge = nullptr;
     HFONT m_hFontMono = nullptr;
+
+    // Solid Brushes for WM_CTLCOLOR
+    HBRUSH m_hBrushBg = nullptr;
+    HBRUSH m_hBrushHeader = nullptr;
+    HBRUSH m_hBrushCard = nullptr;
+    HBRUSH m_hBrushMasterPanel = nullptr;
 
     // Header Controls
     HWND m_hBtnStartStop = nullptr;
     HWND m_hComboSource = nullptr;
     HWND m_hComboProfile = nullptr;
     HWND m_hBtnSaveProfile = nullptr;
+    HWND m_hBtnDiagnostics = nullptr;
+
+    // Master Controls
     HWND m_hSliderMasterVol = nullptr;
     HWND m_hLblMasterVol = nullptr;
     HWND m_hBtnMasterMute = nullptr;
@@ -81,11 +102,9 @@ private:
     HWND m_hSliderToneFreq = nullptr;
     HWND m_hLblToneFreq = nullptr;
 
-    // Diagnostics button
-    HWND m_hBtnDiagnostics = nullptr;
-
     VUMeterControl m_masterVuMeter;
     RECT m_masterMeterRect{};
+    RECT m_masterPanelRect{};
 
     std::vector<DeviceCardUI> m_deviceCards;
 
@@ -96,6 +115,8 @@ private:
     std::unique_ptr<Devices::DeviceEnumerator> m_deviceEnumerator;
 
     bool m_isRouting = false;
+    bool m_heroBtnHovered = false;
+    bool m_heroBtnPressed = false;
     bool m_minimizedToTray = false;
     int m_scrollOffset = 0;
 };

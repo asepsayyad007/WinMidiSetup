@@ -61,6 +61,7 @@ set(CORE_SOURCES
     src/Synchronization/ClockDriftEstimator.cpp
     src/Profiles/ProfileManager.cpp
     src/UI/TrayIcon.cpp
+    src/UI/CustomControls.cpp
     src/UI/MainWindow.cpp
 )
 
