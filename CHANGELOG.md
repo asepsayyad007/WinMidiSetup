@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] - 2026-08-25
 
+### Verified Operating Modes
+- **Dual-Device Simultaneous Output**: Verified rock-solid simultaneous playback across **PC Speakers + 1 Bluetooth Device** (or PC Speakers + USB DAC / TV HDMI).
+- **Multi-Bluetooth Note**: Streaming to 2+ Bluetooth headphones concurrently requires multi-radio Bluetooth hardware (e.g. secondary USB Bluetooth adapter) due to standard Windows single-radio A2DP transceiver bandwidth limits.
+
 ### Added
 - **Native Windows Audio Multi-Output Device Router**: Complete aggregation and simultaneous multi-device distribution replicating macOS Audio MIDI Setup Aggregate Device functionality.
 - **Low-Latency WASAPI Pipeline**:

@@ -55,9 +55,17 @@ Built entirely in modern **C++20** with low-level **WASAPI (Windows Audio Sessio
 
 ---
 
+> [!NOTE]
+> **Current Operating Status**:
+> Currently verified and working stably with **2 devices simultaneously** — **PC Speakers + 1 Bluetooth Device** (or PC Speakers + USB DAC / TV HDMI).
+> 
+> *Note: Standard PC internal Bluetooth chips support 1 active high-quality Bluetooth A2DP stream at a time. To stream to 2 Bluetooth headphones at the same time, plug in an additional USB Bluetooth dongle.*
+
+---
+
 ## ✨ Key Features
 
-- **Simultaneous Multi-Device Playback**: Stream the exact same audio stream to PC speakers, Bluetooth headphones, USB DACs, and TV/HDMI displays at once.
+- **Simultaneous Multi-Device Playback**: Stream the exact same audio stream to PC speakers and Bluetooth headphones / USB DACs / TV displays at once.
 - **Bit-Perfect 1:1 Direct Audio Stream**: Zero polynomial distortion or artifacts when devices match standard 48 kHz sample rates.
 - **Dynamic Clock Drift Compensation**: Closed-loop Proportional-Integral (PI) clock synchronization prevents drift and buffer starvation between disparate hardware clocks.
 - **Sub-Millisecond Acoustic Delay Alignment**: Fine-tune per-device delay buffers ($0 - 500\text{ ms}$) to synchronize Bluetooth latency with zero-latency wired speakers.
